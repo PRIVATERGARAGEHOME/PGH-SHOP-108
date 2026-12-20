@@ -3,13 +3,13 @@
     --surface: #ffffff;
     --surface-2: #eceae4;
     --text: #16171a;
-    --text-2: #070708;
+    --text-2: #5d626b;
     --muted: #848993;
     --line: #dfdcd4;
     --line-strong: #c6c1b6;
 
     --ink: #16171a;
-    --ink-text: #a6ff00;
+    --ink-text: #ffffff;
     --accent: #e05a2b;
     --free: #137a57;
     --free-soft: rgba(19, 122, 87, 0.12);
@@ -27,9 +27,9 @@ body.dark {
     --surface: #17191e;
     --surface-2: #20232a;
     --text: #ececef;
-    --text-2: #b4a4a4;
-    --muted: #877676;
-    --line: #332730;
+    --text-2: #a4aab4;
+    --muted: #767c87;
+    --line: #272b33;
     --line-strong: #393f4b;
 
     --ink: #ececef;
@@ -208,14 +208,14 @@ a { color: inherit; }
     background-repeat: no-repeat;
     /* Di mode Terang, multiply menghilangkan isi putih logo sehingga menyatu rapi */
     mix-blend-mode: multiply;
-    opacity: 0.60;
+    opacity: 0.14;
     pointer-events: none;
     transition: opacity 0.3s ease;
 }
 
 body.dark .hero::before {
     mix-blend-mode: normal;
-    opacity: 0.70;
+    opacity: 0.22;
 }
 
 .hero > .container {
@@ -224,8 +224,11 @@ body.dark .hero::before {
 }
 
 @media (max-width: 768px) {
+    .hero {
+        padding: 24px 0 22px;
+    }
     .hero::before {
-        background-position: center 15px;
+        background-position: center 12px;
         background-size: 92% auto;
         opacity: 0.12;
     }
