@@ -225,7 +225,7 @@ body.dark .hero::before {
 
 @media (max-width: 768px) {
     .hero::before {
-        background-position: center 10px;
+        background-position: center 15px;
         background-size: 92% auto;
         opacity: 0.12;
     }
