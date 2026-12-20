@@ -4,72 +4,104 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-    <title>3D Asset Store PGH - Premium & Free Game Assets</title>
+    <title>PGH 3D Assets — Katalog Model Game</title>
+    <meta name="description" content="Katalog 3D asset PGH gratis dan premium untuk kebutuhan game dan modifikasi.">
+    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-        <meta name="description" content="Katalog 3D asset PGH gratis dan premium untuk kebutuhan game dan modifikasi.">
     <link rel="stylesheet" href="css/styles.css">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('pgh_theme') || localStorage.getItem('theme') || localStorage.getItem('darkMode');
+                if (saved === 'dark' || saved === 'true') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
 
-    <nav class="navbar">
-        <div class="nav-brand">
-            <h2> PGH 3D Assets</h2>
-        </div>
-        <div class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars" id="menuIcon"></i></div>
-        <div class="nav-links" id="navLinks">
-            <a href="#home" class="nav-item-home"><i class="fas fa-home"></i> Home</a>
-            <a href="#assets" class="nav-item-assets"><i class="fas fa-cubes"></i> Assets</a>
-            <a href="#contact" class="nav-item-contact"><i class="fas fa-comments"></i> Contact</a>
-        </div>
-        <div class="nav-cart" id="cartIcon">
-            <i class="fas fa-shopping-cart"></i>
-            <span id="cart-count">0</span>
-        </div>
-        <button class="follow-btn" id="followBtn"><i class="fas fa-bell"></i> <span
-                id="followText">Ikuti</span></button>
-        <button class="dark-mode-toggle" id="darkModeToggle">
-            <i class="fas fa-moon"></i> <span>Dark Mode</span>
-        </button>
+    <header class="topbar">
+        <nav class="navbar" aria-label="Navigasi utama">
+            <a href="#home" class="nav-brand">PGH 3D</a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#assets" data-nav="assets">Katalog</a>
+                <a href="#contact" data-nav="contact">Kontak</a>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" class="nav-cart" id="cartIcon" aria-label="Buka keranjang">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-label">Tas</span>
+                    <span id="cart-count">0</span>
+                </button>
+                <button type="button" class="dark-mode-toggle" id="darkModeToggle" aria-label="Ganti tema terang/gelap">
+                    <i class="fas fa-moon"></i> <span>Gelap</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <nav class="dock" aria-label="Menu bawah">
+        <a href="#home" data-nav="home"><i class="fas fa-home"></i><span>Awal</span></a>
+        <a href="#assets" data-nav="assets"><i class="fas fa-cubes"></i><span>Katalog</span></a>
+        <a href="#contact" data-nav="contact"><i class="fas fa-comment"></i><span>Kontak</span></a>
     </nav>
 
-    <div class="mobile-sidebar" id="mobileSidebar">
-        <a href="#home" onclick="closeMobileMenu()"><i class="fas fa-home"></i> Home</a>
-        <a href="#assets" onclick="closeMobileMenu()"><i class="fas fa-cubes"></i> Assets</a>
-        <a href="#contact" onclick="closeMobileMenu()"><i class="fas fa-comments"></i> Contact</a>
-    </div>
-    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileMenu()"></div>
-
     <section id="home" class="hero">
-        <h1>⚡ 3D Assets Game</h1>
-        <p>High-quality models • Ready to use • Free & Premium</p>
-        <div class="badge-free-premium">🔥 FREE setiap bulan | Premium mulai 15K</div>
-        <a href="#assets" class="cta-button"
-            style="display:inline-block; margin-top:25px; background:#f39c12; padding:12px 36px; border-radius:40px; color:white; text-decoration:none; font-weight:bold; transition:0.2s;"
-            onmouseover="this.style.transform='translateY(-3px)'"
-            onmouseout="this.style.transform='translateY(0)'">Jelajahi Asset</a>
+        <div class="container hero-row">
+            <div class="hero-copy">
+                <h1>3D part siap pakai untuk mod &amp; game.</h1>
+                <p class="hero-sub"></p>
+                <div class="hero-actions">
+                    <a href="#assets" class="cta-button">Lihat katalog</a>
+                    <a href="#contact" class="cta-link">Request model</a>
+                </div>
+            </div>
+
+            <div class="hero-side">
+                <button type="button" class="follow-btn" id="followBtn">
+                    <i class="fas fa-bell"></i> <span id="followText">Ikuti rilis</span>
+                </button>
+            </div>
+        </div>
     </section>
 
     <section id="assets" class="assets-section">
         <div class="container">
-            <h2 style="text-align:center; font-size:2rem; margin-bottom:1rem;">📦 Koleksi 3D Part</h2>
-            <div class="filters" id="categoryFilters">
-                <button class="filter-btn active" data-filter="all">🌐 Semua</button>
-                <button class="filter-btn" data-filter="arm">🏍️ Swing Arm</button>
-                <button class="filter-btn" data-filter="aksesoris">🧩 Aksesoris</button>
-                <button class="filter-btn" data-filter="mesin">🔥💨 Mesin/Knalpot</button>
-                <button class="filter-btn" data-filter="velg">🛞 Velg/Disc</button>
-                <button class="filter-btn" data-filter="jok">💺 Jok</button>
-                <button class="filter-btn" data-filter="sok">🛑 Shock/Kaliper</button>
-                <button class="filter-btn" data-filter="ban">🛞 Ban</button>
-                <button class="filter-btn" data-filter="strip">🎨 Striping</button>
+            <div class="catalog-toolbar">
+                <div class="filter-search">
+                    <input id="productSearch" type="search" placeholder="Cari part, velg, arm, knalpot..."
+                        autocomplete="off" aria-label="Cari produk">
+                </div>
+
+                <div class="filter-group" id="priceTypeFilters" role="group" aria-label="Filter tipe harga">
+                    <button type="button" class="filter-btn filter-price-btn active" data-price="all">Semua</button>
+                    <button type="button" class="filter-btn filter-price-btn" data-price="free">Gratis</button>
+                    <button type="button" class="filter-btn filter-price-btn" data-price="premium">Premium</button>
+                </div>
             </div>
-            <div class="filter-group" id="priceTypeFilters">
-                <button class="filter-btn filter-price-btn active" data-price="all">🌐 SEMUA</button>
-                <button class="filter-btn filter-price-btn" data-price="free">🎁FREE</button>
-                <button class="filter-btn filter-price-btn" data-price="premium">💎FOR $ALE</button>
+
+            <div class="filters" id="categoryFilters" role="group" aria-label="Filter kategori">
+                <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                <button type="button" class="filter-btn" data-filter="arm">Swing Arm</button>
+                <button type="button" class="filter-btn" data-filter="aksesoris">Aksesoris</button>
+                <button type="button" class="filter-btn" data-filter="mesin">Mesin / Knalpot</button>
+                <button type="button" class="filter-btn" data-filter="velg">Velg / Disc</button>
+                <button type="button" class="filter-btn" data-filter="jok">Jok</button>
+                <button type="button" class="filter-btn" data-filter="sok">Shock / Kaliper</button>
+                <button type="button" class="filter-btn" data-filter="ban">Ban</button>
+                <button type="button" class="filter-btn" data-filter="strip">Striping</button>
             </div>
-            <div class="filter-search"><input id="productSearch" type="search" placeholder="Cari nama produk..." autocomplete="off"></div>
+
             <div class="store-status" id="storeStatus">Memuat produk...</div>
             <div class="assets-grid" id="assets-grid"></div>
         </div>
@@ -77,32 +109,129 @@
 
     <div class="cart-sidebar" id="cart-sidebar">
         <div class="cart-header">
-            <h3>🛒 Keranjang Belanja</h3>
-            <button class="close-cart" id="closeCartBtn">&times;</button>
+            <h3>Daftar Pesanan</h3>
+            <button type="button" class="close-cart" id="closeCartBtn" aria-label="Tutup keranjang">&times;</button>
         </div>
         <div class="cart-items" id="cart-items"></div>
         <div class="cart-total">
-            <p>Total: <strong id="cart-total">Rp 0</strong></p>
-            <button class="checkout-btn" id="checkoutBtn">✅ Checkout via WhatsApp</button>
+            <p>Total <strong id="cart-total">Rp 0</strong></p>
+            <button type="button" class="checkout-btn" id="checkoutBtn"><i class="fab fa-whatsapp"></i> Kirim ke
+                WhatsApp</button>
         </div>
     </div>
     <div class="cart-overlay" id="cartOverlay"></div>
 
-    <section id="contact" style="padding: 80px 0; text-align:center;">
+    <section id="contact">
         <div class="container">
-            <h2>📞 Kontak & Request</h2>
-            <p>Request 3D model? Chat saja langsung</p>
-            <a href="https://wa.me/6285773664846" target="_blank" class="contact-wa-btn"><i
-                    class="fab fa-whatsapp fa-lg"></i> Chat WhatsApp</a>
+            <div class="contact-box">
+                <div class="contact-row">
+                    <div>
+                        <h2>Butuh part khusus?</h2>
+                        <p>Kirim referensi atau ukuran lewat WhatsApp, atau pantau rilis terbaru di channel resmi.</p>
+                    </div>
+                    <a href="https://wa.me/6285773664846" target="_blank" rel="noopener" class="contact-wa-btn">
+                        <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                    </a>
+                </div>
+
+                <div class="contact-socials" aria-label="Saluran dan media sosial">
+                    <!-- Ganti href="..." dengan link asli kamu -->
+                    <a href="https://whatsapp.com/channel/0029Vb125En2f3ENu2kiHQ0S" target="_blank" rel="noopener"
+                        class="social-btn social-wa">
+                        <i class="fab fa-whatsapp"></i> <span>Saluran WA</span>
+                    </a>
+                    <a href="https://www.instagram.com/pgh108_3d?avpt=MWxuNjk5ODFxbmQydg==" target="_blank" rel="noopener"
+                        class="social-btn social-ig">
+                        <i class="fab fa-instagram"></i> <span>Instagram</span>
+                    </a>
+                    <a href="https://discord.gg/sudNVFZQV" target="_blank" rel="noopener"
+                        class="social-btn social-dc">
+                        <i class="fab fa-discord"></i> <span>Discord</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@privatergaragehome?_r=1&_t=ZS-9CNxa1ygb6l" target="_blank" rel="noopener"
+                        class="social-btn social-tt">
+                        <i class="fab fa-tiktok"></i> <span>TikTok</span>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61560929222033" target="_blank" rel="noopener"
+                        class="social-btn social-fb">
+                        <i class="fab fa-facebook"></i> <span>Facbook</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
     <footer>
-        <p>© 2026 PGH 3D Asset Store | Free + Premium 3D Models</p>
+        <p>© 2026 PGH 3D Asset Store</p>
     </footer>
 
     <script src="vendor/supabase.min.js"></script>
     <script src="js/config.js"></script>
     <script src="js/app.js"></script>
+
+    <script>
+        (function () {
+            var btn = document.getElementById('darkModeToggle');
+            if (!btn) return;
+
+            function syncLabel() {
+                var dark = document.body.classList.contains('dark');
+                var icon = btn.querySelector('i');
+                var label = btn.querySelector('span');
+                if (icon) icon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+                if (label) label.textContent = dark ? 'Terang' : 'Gelap';
+            }
+
+            // Sinkronkan label saat halaman pertama kali dibuka
+            syncLabel();
+
+            // Pantau perubahan class di <body> (termasuk yang dilakukan js/app.js)
+            new MutationObserver(syncLabel).observe(document.body, {
+                attributes: true,
+                attributeFilter: ['class']
+            });
+
+            // Pastikan html.dark & data-theme tidak pernah nyangkut
+            btn.addEventListener('click', function () {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.removeAttribute('data-theme');
+            });
+
+            // Sinkronkan active state tombol filter harga
+            var priceGroup = document.getElementById('priceTypeFilters');
+            if (priceGroup) {
+                priceGroup.addEventListener('click', function (e) {
+                    var target = e.target.closest('.filter-price-btn');
+                    if (!target) return;
+                    priceGroup.querySelectorAll('.filter-price-btn').forEach(function (b) {
+                        b.classList.toggle('active', b === target);
+                    });
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            var links = document.querySelectorAll('[data-nav]');
+            var current = '';
+            function setActive(id) {
+                if (id === current) return;
+                current = id;
+                links.forEach(function (a) {
+                    a.classList.toggle('is-active', a.getAttribute('data-nav') === id);
+                });
+            }
+            if (!('IntersectionObserver' in window)) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+            }, { rootMargin: '-40% 0px -50% 0px' });
+            ['assets', 'contact'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) io.observe(el);
+            });
+        })();
+    </script>
 </body>
+
 </html>

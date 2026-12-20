@@ -3,21 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Halaman Tidak Ditemukan | PGH 3D Store</title>
+    <title>404 — PGH 3D Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <style>
-        body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 24px; box-sizing: border-box; font-family: system-ui, sans-serif; color: #fff; text-align: center; background: #0a1a2f; }
+        :root {
+            --bg: #f6f5f2;
+            --text: #16171a;
+            --muted: #666b73;
+            --accent: #e05a2b;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #101114;
+                --text: #ececef;
+                --muted: #989ea8;
+                --accent: #f07b52;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: grid;
+            align-content: center;
+            padding: 32px clamp(20px, 6vw, 72px);
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
         main { max-width: 520px; }
-        h1 { margin: 0 0 8px; font-size: clamp(4rem, 18vw, 8rem); color: #45b5ff; }
-        p { color: #cbd5e1; }
-        a { display: inline-block; margin-top: 18px; padding: 11px 18px; border-radius: 10px; color: #fff; text-decoration: none; background: #1687e8; }
+        .code { font-size: 0.85rem; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
+        h1 { margin-top: 8px; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.03em; }
+        p { margin-top: 10px; color: var(--muted); }
+        a {
+            display: inline-block;
+            margin-top: 24px;
+            padding-bottom: 3px;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1.5px solid var(--text);
+        }
+        a:hover { color: var(--accent); border-color: var(--accent); }
     </style>
 </head>
 <body>
     <main>
-        <h1>404</h1>
-        <h2>Halaman tidak ditemukan</h2>
-        <p>Alamat yang dibuka tidak tersedia.</p>
-        <a href="/">Kembali ke toko</a>
+        <div class="code">404</div>
+        <h1>Halaman tidak ada</h1>
+        <p>Link yang dibuka mungkin sudah dipindah atau dihapus.</p>
+        <a href="/">Kembali ke katalog</a>
     </main>
 </body>
 </html>
