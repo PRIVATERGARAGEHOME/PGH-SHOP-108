@@ -920,7 +920,7 @@ footer {
     .dark-mode-toggle { width: 36px; padding: 0; justify-content: center; }
 
     .catalog-toolbar { flex-direction: column; align-items: stretch; }
-    .filter-search { max-width: none; min-width: 0; }
+    .filter-search { flex: none; width: 100%; max-width: none; min-width: 0; }
     .filter-group { width: 100%; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
     #priceTypeFilters .filter-price-btn { padding: 0 8px; }
 
